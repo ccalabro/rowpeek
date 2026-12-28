@@ -1,7 +1,7 @@
 {
   "name": "rowpeek",
   "version": "0.1.0",
-  "description": "Checks whether one user of a Supabase app can reach another user's data",
+  "description": "Test Supabase row level security (RLS): can one user of your app read or change another user's data?",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -39,7 +39,14 @@
     "row-level-security",
     "security",
     "privacy",
-    "mcp"
+    "mcp",
+    "supabase-rls",
+    "rls-testing",
+    "security-testing",
+    "postgres",
+    "vibe-coding",
+    "mcp-server",
+    "model-context-protocol"
   ],
   "repository": {
     "type": "git",

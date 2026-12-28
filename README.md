@@ -2,6 +2,8 @@
 
 Checks whether one user of your Supabase app can read or change another user's data.
 
+It is a test for your row level security (RLS) policies, run against your local database.
+
 It creates two temporary users, gives the first one sample rows, then tries to read, change, delete, create and take them over as the second user and as a visitor. It compares the database before and after each attempt, then removes everything it made.
 
 ## Run it
