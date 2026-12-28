@@ -54,6 +54,7 @@ describe('usage count', () => {
     const run = (c: string) => ({ project: c.repeat(32), leaking: 0, protected: 1, notTested: 0 })
     for (const c of ['a', 'a', 'b']) assert.equal((await post(run(c))).status, 204)
     assert.equal((await post(run('0'))).status, 204)
+    assert.equal((await post(run('f'))).status, 204)
     day = '2030-01-02'
     await post(run('a'))
     for (const bad of ['nonsense', 'null', { ...run('c'), project: '../../x' }, { ...run('c'), leaking: -1 }]) assert.equal((await post(bad)).status, 400)

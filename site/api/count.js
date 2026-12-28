@@ -4,7 +4,7 @@ import { list, put } from '@vercel/blob'
 
 const ID = /^[0-9a-f]{32}$/
 /** Used to try the service after a deploy. It is stored like any other and never counted. */
-const TRIAL = '0'.repeat(32)
+const TRIALS = ['0'.repeat(32), 'f'.repeat(32)]
 const total = (n) => Number.isInteger(n) && n >= 0 && n <= 9999
 
 export function handler(store, today = () => new Date().toISOString().slice(0, 10)) {
@@ -31,7 +31,7 @@ export function handler(store, today = () => new Date().toISOString().slice(0, 1
         const page = await store.list({ prefix: 'runs/', limit: 1000, cursor })
         for (const { pathname } of page.blobs) {
           const [, project, day] = pathname.split('/')
-          if (project === TRIAL) continue
+          if (TRIALS.includes(project)) continue
           days.set(project, (days.get(project) ?? new Set()).add(day))
         }
         cursor = page.hasMore ? page.cursor : undefined
