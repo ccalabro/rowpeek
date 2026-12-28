@@ -1,0 +1,50 @@
+{
+  "name": "rowpeek",
+  "version": "0.1.0",
+  "description": "Checks whether one user of a Supabase app can reach another user's data",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "rowpeek": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit && npm run test:stack",
+    "test:unit": "node --import tsx --test test/unit.test.ts test/front.test.ts test/count.test.ts",
+    "test:stack": "node --import tsx --test --test-concurrency=1 test/stack.test.ts",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run test:unit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "pg": "^8.23.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.0.0",
+    "supabase": "3.8.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.9.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "supabase",
+    "rls",
+    "row-level-security",
+    "security",
+    "privacy",
+    "mcp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ccalabro/rowpeek.git"
+  },
+  "homepage": "https://github.com/ccalabro/rowpeek#readme",
+  "mcpName": "io.github.ccalabro/rowpeek"
+}

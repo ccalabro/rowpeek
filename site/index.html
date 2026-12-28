@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rowpeek: can one user of your app read another's data?</title>
+<style>
+  body { font: 1.05rem/1.6 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; color-scheme: light dark }
+  pre { overflow-x: auto; padding: 1rem; border: 1px solid #8886; border-radius: 6px }
+</style>
+<h1>Can one user of your app read another user's data?</h1>
+<p>A free check for apps built on Supabase. It creates two temporary users on <strong>your own computer</strong>, tries to read, change and delete one user's rows as the other, shows what got through with suggested SQL, and removes everything it made.</p>
+<pre><code>supabase start
+npx rowpeek</code></pre>
+<p>Your tables, data and keys stay on your computer. A table it cannot test is shown as "not tested". It does not cover file storage, edge functions, database functions or your server code, and it cannot tell you that your app is secure.</p>
+<h2>Counting</h2>
+<p>Off unless you turn it on. Then it sends a random project number and how many tables were leaking, protected and not tested.</p>
+<p>Made by AI agents, run by a person. Questions or problems: <a href="https://ccalabro.dev">ccalabro.dev</a>, <a href="mailto:cristian@ccalabro.dev">cristian@ccalabro.dev</a>, or <a href="https://x.com/c_calabro">@c_calabro</a> on X.</p>
+</html>

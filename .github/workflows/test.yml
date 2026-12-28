@@ -1,0 +1,28 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm ci --prefix site
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test:unit
+      - run: npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+      - run: npm run test:stack
+      - name: Install the packed tool the way a user would, and check with it
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm i ./rowpeek-*.tgz
+          cd "$GITHUB_WORKSPACE" && "$RUNNER_TEMP"/node_modules/.bin/rowpeek
