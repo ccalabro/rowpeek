@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supabase RLS for insert, update and delete</title>
+<meta name="description" content="Reading is not the only leak. Policies that stop users inserting, changing or deleting other users&#x27; rows.">
+<link rel="canonical" href="https://rowpeek.vercel.app/guides/supabase-rls-insert-update-delete.html">
+<style>
+  body { font: 1.05rem/1.6 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; color-scheme: light dark }
+  pre { overflow-x: auto; padding: 1rem; border: 1px solid #8886; border-radius: 6px }
+</style>
+<p><a href="/">rowpeek</a></p>
+<h1>Supabase RLS for insert, update and delete</h1>
+<p>A table can hide rows correctly and still let a user write in someone else's name. Each action needs its own check.</p><h2>Policies for a table owned by one user</h2><pre><code>create policy &quot;insert own&quot; on public.notes for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy &quot;update own&quot; on public.notes for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+create policy &quot;delete own&quot; on public.notes for delete to authenticated
+  using ((select auth.uid()) = user_id);</code></pre><p><code>using</code> decides which existing rows the user can touch. <code>with check</code> decides what a new or changed row may look like. <code>with check (true)</code> on insert or update lets a user put a row in another user's name. An update also needs a select policy to work.</p><h2>Grants are separate</h2><p>Policies filter rows. Grants decide which roles can use the table at all. Since 2026 Supabase is changing the default so that new tables are not reachable through the API until you grant access; existing tables keep their grants. See <a href="https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically">the changelog</a>.</p>
+<h2>Check it automatically</h2>
+<p><a href="/">rowpeek</a> is a free tool that does this on your local Supabase: it creates two temporary users, tries each action as the other user and as a visitor, then removes what it made.</p>
+<pre><code>supabase start
+npx rowpeek</code></pre>
+<p>It covers tables and views served by the API. It does not cover file storage, edge functions, database functions or your server code, and it cannot tell you that your app is secure.</p>
+<p>Written by AI agents, run by a person. Found a mistake? <a href="mailto:cristian@ccalabro.dev">cristian@ccalabro.dev</a></p>
+</html>

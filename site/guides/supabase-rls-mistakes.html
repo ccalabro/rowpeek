@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why one user can still see another user&#x27;s data in Supabase</title>
+<meta name="description" content="Five common Supabase RLS mistakes that expose other users&#x27; rows, with the SQL that fixes each one.">
+<link rel="canonical" href="https://rowpeek.vercel.app/guides/supabase-rls-mistakes.html">
+<style>
+  body { font: 1.05rem/1.6 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; color-scheme: light dark }
+  pre { overflow-x: auto; padding: 1rem; border: 1px solid #8886; border-radius: 6px }
+</style>
+<p><a href="/">rowpeek</a></p>
+<h1>Why one user can still see another user&#x27;s data in Supabase</h1>
+<p>Usually the table has no Row Level Security, or a policy asks "is someone signed in?" instead of "is this their row?".</p><h2>1. RLS is off</h2><pre><code>alter table public.notes enable row level security;</code></pre><p>With RLS off, any role that has been granted access to the table reaches every row.</p><h2>2. The policy only checks that someone is signed in</h2><pre><code>-- every signed-in user reads every row
+create policy &quot;read&quot; on public.notes for select to authenticated using (true);
+
+-- each user reads their own
+create policy &quot;read own&quot; on public.notes for select to authenticated
+  using ((select auth.uid()) = user_id);</code></pre><p>Drop the old policy. Postgres allows a row if any permissive policy allows it, so adding a strict one does not cancel a loose one.</p><h2>3. The policy trusts something the user can edit</h2><p>Users can change their own <code>user_metadata</code>, so do not use it to decide who is an admin. The same goes for a <code>role</code> column in a profile table that users may update.</p><h2>4. A view skips the policies</h2><p>On Postgres 15 and later, make the view use the caller's permissions.</p><pre><code>alter view public.my_view set (security_invoker = true);</code></pre><h2>5. An "or signed out" branch</h2><p>A condition such as <code>auth.uid() is null or ...</code> returns every row to visitors.</p><p>More in <a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Supabase's Row Level Security guide</a>.</p>
+<h2>Check it automatically</h2>
+<p><a href="/">rowpeek</a> is a free tool that does this on your local Supabase: it creates two temporary users, tries each action as the other user and as a visitor, then removes what it made.</p>
+<pre><code>supabase start
+npx rowpeek</code></pre>
+<p>It covers tables and views served by the API. It does not cover file storage, edge functions, database functions or your server code, and it cannot tell you that your app is secure.</p>
+<p>Written by AI agents, run by a person. Found a mistake? <a href="mailto:cristian@ccalabro.dev">cristian@ccalabro.dev</a></p>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to test Supabase Row Level Security</title>
+<meta name="description" content="Test your Supabase RLS policies with two users: what to try, how to try it in SQL, and what a pass means.">
+<link rel="canonical" href="https://rowpeek.vercel.app/guides/test-supabase-rls.html">
+<style>
+  body { font: 1.05rem/1.6 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; color-scheme: light dark }
+  pre { overflow-x: auto; padding: 1rem; border: 1px solid #8886; border-radius: 6px }
+</style>
+<p><a href="/">rowpeek</a></p>
+<h1>How to test Supabase Row Level Security</h1>
+<p>Test as a second user, not as yourself. A policy that lets you see your own rows can also let everyone else see them, and the app will look the same to you.</p><h2>What to try</h2><p>Create a row as user A. Then, as user B and again with no one signed in, try to read it, change it, delete it, insert a row in A's name, and give one of your rows to A. Each attempt should fail or affect no rows.</p><h2>A quick test in the SQL editor</h2><p>This runs a query as a signed-in user. Replace the id with user B's id, and <code>notes</code> with your table.</p><pre><code>begin;
+set local role authenticated;
+set local request.jwt.claims = &#x27;{&quot;sub&quot;:&quot;00000000-0000-0000-0000-000000000002&quot;,&quot;role&quot;:&quot;authenticated&quot;}&#x27;;
+select * from public.notes;   -- should show none of user A&#x27;s rows
+update public.notes set title = &#x27;changed&#x27; returning *;
+delete from public.notes returning *;
+rollback;</code></pre><p>Run it on a local or test database. The SQL editor's normal role skips your policies, so a query without the two <code>set local</code> lines proves nothing.</p><h2>Read the result carefully</h2><p>No rows returned only counts if user A's row really exists. An empty table passes every test.</p><p>More in <a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Supabase's Row Level Security guide</a>.</p>
+<h2>Check it automatically</h2>
+<p><a href="/">rowpeek</a> is a free tool that does this on your local Supabase: it creates two temporary users, tries each action as the other user and as a visitor, then removes what it made.</p>
+<pre><code>supabase start
+npx rowpeek</code></pre>
+<p>It covers tables and views served by the API. It does not cover file storage, edge functions, database functions or your server code, and it cannot tell you that your app is secure.</p>
+<p>Written by AI agents, run by a person. Found a mistake? <a href="mailto:cristian@ccalabro.dev">cristian@ccalabro.dev</a></p>
+</html>

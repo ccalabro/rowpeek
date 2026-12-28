@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ccalabro/rowpeek",
+  "description": "Test Supabase RLS on your machine: can one user read or change another user's data?",
+  "repository": { "url": "https://github.com/ccalabro/rowpeek", "source": "github" },
+  "websiteUrl": "https://rowpeek.vercel.app",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "rowpeek",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }]
+    }
+  ]
+}

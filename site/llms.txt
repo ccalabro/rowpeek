@@ -1,0 +1,12 @@
+# rowpeek
+
+> Free, open-source test for Supabase Row Level Security: can one user of an app read or change another user's data? Runs on your own computer against a local Supabase.
+
+Run: `supabase start`, then `npx rowpeek`. For coding agents (MCP): `npx -y rowpeek mcp`.
+It does not cover storage, edge functions, database functions or server code, and does not say an app is secure.
+
+- [Source and README](https://github.com/ccalabro/rowpeek)
+- [npm package](https://www.npmjs.com/package/rowpeek)
+- [How to test Supabase RLS](https://rowpeek.vercel.app/guides/test-supabase-rls.html)
+- [Common RLS mistakes](https://rowpeek.vercel.app/guides/supabase-rls-mistakes.html)
+- [Insert, update and delete policies](https://rowpeek.vercel.app/guides/supabase-rls-insert-update-delete.html)
