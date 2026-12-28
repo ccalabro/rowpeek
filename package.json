@@ -18,7 +18,7 @@
     "test": "npm run test:unit && npm run test:stack",
     "test:unit": "node --import tsx --test test/unit.test.ts test/front.test.ts test/count.test.ts",
     "test:stack": "node --import tsx --test --test-concurrency=1 test/stack.test.ts",
-    "prepublishOnly": "npm run typecheck && npm run build && npm run test:unit"
+    "prepublishOnly": "npm ci --prefix site && npm run typecheck && npm run build && npm run test:unit"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
