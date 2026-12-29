@@ -30,6 +30,12 @@ Exit code: 0 no leak found, 1 leak found, 2 not run or failed, 3 cleanup not con
 claude mcp add rowpeek -- npx -y rowpeek mcp
 ```
 
+## On Glama
+
+[![rowpeek MCP server](https://glama.ai/mcp/servers/ccalabro/rowpeek/badges/score.svg)](https://glama.ai/mcp/servers/ccalabro/rowpeek)
+
+The [Glama listing](https://glama.ai/mcp/servers/ccalabro/rowpeek) shows the server's tools and its quality checks.
+
 ## Where it runs
 
 Only against a Supabase on your own computer. It refuses web addresses. A local stack that does not use the Supabase CLI's standard keys is refused if it holds users or rows about people, because it could be a live app.
