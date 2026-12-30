@@ -1,6 +1,6 @@
 {
   "name": "rowpeek",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Test Supabase row level security (RLS): can one user of your app read or change another user's data?",
   "type": "module",
   "engines": {

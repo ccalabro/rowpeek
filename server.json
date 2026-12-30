@@ -4,12 +4,12 @@
   "description": "Test Supabase RLS on your machine: can one user read or change another user's data?",
   "repository": { "url": "https://github.com/ccalabro/rowpeek", "source": "github" },
   "websiteUrl": "https://rowpeek.vercel.app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "rowpeek",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": { "type": "stdio" },
       "packageArguments": [{ "type": "positional", "value": "mcp" }]
     }

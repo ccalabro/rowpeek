@@ -52,6 +52,7 @@ describe('MCP server', () => {
 
   it('offers no way to pass a key or a web address', async () => {
     const { tools } = await (await connect({})).listTools()
+    for (const t of tools) assert.deepEqual([t.annotations?.readOnlyHint, t.annotations?.openWorldHint], [false, false], `${t.name} writes, and only locally`)
     assert.deepEqual(tools.map((t) => [t.name, Object.keys(t.inputSchema.properties ?? {}).sort()]), [['check_privacy', ['project_ref', 'public_tables']], ['clean_up', ['project_ref']]])
   })
 
