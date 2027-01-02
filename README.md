@@ -36,6 +36,8 @@ claude mcp add rowpeek -- npx -y rowpeek mcp
 
 The [Glama listing](https://glama.ai/mcp/servers/ccalabro/rowpeek) shows the server's tools and its quality checks.
 
+[![Rowpeek MCP server](https://mcprush.com/badge/rowpeek-mcp/card.svg)](https://mcprush.com/ccalabro/rowpeek-mcp)
+
 ## Where it runs
 
 Only against a Supabase on your own computer. It refuses web addresses. A local stack that does not use the Supabase CLI's standard keys is refused if it holds users or rows about people, because it could be a live app.
